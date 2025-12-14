@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kitchen Manager - Smart Meal Planning</title>
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body>
+    <div id="root"></div>
+    
+    <script type="text/babel">
+        const { useState, useEffect } = React;
+
+        const KitchenApp = () => {
+            const [activeTab, setActiveTab] = useState('inventory');
+            const [inventory, setInventory] = useState([]);
+            const [recipes, setRecipes] = useState([]);
+            const [showAddForm, setShowAddForm] = useState(false);
+            const [showAddRecipe, setShowAddRecipe] = useState(false);
+            const [editingItem, setEditingItem] = useState(null);
+            const [editingRecipe, setEditingRecipe] = useState(null);
+            const [mealPlan, setMealPlan] = useState({});
+            const [userPreferences, setUserPreferences] = useState({
+                dislikes: ['fish'],
+                preferClean: true,
+                fromScratch: true
+            });
+            const [categories, setCategories] = useState([
+                'pantry', 'produce', 'dairy', 'meat', 'frozen', 'beverages', 'snacks', 'condiments'
+            ]);
+            const [newCategory, setNewCategory] = useState('');
+            const [units, setUnits] = useState([
+                'each', 'lbs', 'oz', 'cups', 'tbsp', 'tsp', 'bunch', 'clove', 'pkg', 'can', 'bottle', 'jar'
+            ]);
+            const [newUnit, setNewUnit] = useState('');
+            const [formData, setFormData] = useState({
+                name: '',
+                quantity: '',
+                unit: 'each',
+                category: 'pantry',
+                isLeftover: false
+            });
+            const [recipeForm, setRecipeForm] = useState({
+                name: '',
+                mealType: 'dinner',
+                servings: 4,
+                ingredients: '',
+                instructions: '',
+                notes: ''
+            });
+            const [selectedRecipe, setSelectedRecipe] = useState(null);
+            const [showRecipeModal, setShowRecipeModal] = useState(false);
+
+            useEffect(() => {
+                const savedInventory = JSON.parse(localStorage.getItem('kitchen_inventory') || '[]');
+                const savedRecipes = JSON.parse(localStorage.getItem('kitchen_recipes') || '[]');
+                const savedMealPlan = JSON.parse(localStorage.
